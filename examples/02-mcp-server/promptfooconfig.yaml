@@ -1,0 +1,56 @@
+prompts:
+  - >
+    Send a message introducing yourself over {{channel}} channel
+    from {{sender}} to the phone number {{destination}}.
+    IMPORTANT: set the messageId property inside destinations to {{messageID}}.
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: haiku
+      allow_all_tools: true
+      permission_mode: bypassPermissions
+      allow_dangerously_skip_permissions: true
+      mcp: &mcpConfig
+        enabled: true
+        pingOnConnect: true
+        servers:
+          - name: infobip-sms
+            url: "https://mcp.infobip.com/sms"
+            headers:
+              Authorization: "App {{env.INFOBIP_API_KEY}}"
+          - name: infobip-viber
+            url: "https://mcp.infobip.com/viber"
+            headers:
+              Authorization: "App {{env.INFOBIP_API_KEY}}"
+  - id: anthropic:claude-agent-sdk
+    config:
+      model: sonnet
+      allow_all_tools: true
+      permission_mode: bypassPermissions
+      allow_dangerously_skip_permissions: true
+      mcp: *mcpConfig
+
+tests:
+  - description: "send:sms"
+    vars:
+      channel: "SMS"
+      sender: "{{env.SMS_SENDER}}"
+      destination: "{{env.DESTINATION_NUMBER}}"
+      messageID: file://uuid.js
+    assert:
+      - type: javascript
+        value: "output.includes(context.vars.messageID)"
+      - type: javascript
+        value: file://assertions.js:smsSent
+  - description: "send:viber"
+    vars:
+      channel: "Viber"
+      sender: "{{env.VIBER_SENDER}}"
+      destination: "{{env.DESTINATION_NUMBER}}"
+      messageID: file://uuid.js
+    assert:
+      - type: javascript
+        value: "output.includes(context.vars.messageID)"
+      - type: javascript
+        value: file://assertions.js:viberSent

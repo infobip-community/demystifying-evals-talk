@@ -1,0 +1,25 @@
+{
+  "name": "eval-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slide deck and runnable promptfoo examples about eval testing for AI prompts, MCP servers and agent skills",
+  "scripts": {
+    "slides": "bash scripts/build-slides.sh html slides/deck.en.md",
+    "slides:hr": "bash scripts/build-slides.sh html slides/deck.hr.md",
+    "slides:serve": "bash scripts/build-slides.sh serve slides/deck.en.md",
+    "slides:serve:hr": "bash scripts/build-slides.sh serve slides/deck.hr.md",
+    "slides:pdf": "bash scripts/build-slides.sh pdf slides/deck.en.md",
+    "slides:pdf:hr": "bash scripts/build-slides.sh pdf slides/deck.hr.md",
+    "slides:pptx": "bash scripts/build-slides.sh pptx slides/deck.en.md",
+    "slides:pptx:hr": "bash scripts/build-slides.sh pptx slides/deck.hr.md",
+    "slides:png": "bash scripts/build-slides.sh png slides/deck.en.md",
+    "slides:png:hr": "bash scripts/build-slides.sh png slides/deck.hr.md",
+    "slides:check": "node scripts/check-slides.mjs",
+    "slides:publish": "bash scripts/build-slides.sh pdf slides/deck.en.md && bash scripts/build-slides.sh pdf slides/deck.hr.md && mkdir -p slides/pdf && cp build/deck.en.pdf build/deck.hr.pdf slides/pdf/",
+    "slides:demo": "bash scripts/build-slides.sh html slides/theme/theme-demo.md",
+    "slides:demo:png": "bash scripts/build-slides.sh png slides/theme/theme-demo.md"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1"
+  }
+}

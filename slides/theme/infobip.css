@@ -1,0 +1,374 @@
+/* @theme infobip */
+
+/*
+ * Infobip brand theme for Marp.
+ * Source of truth: infobip-brand plugin, skill `brand-html` (references/BRAND_SYSTEM.md).
+ *
+ * %%PLACEHOLDER%% tokens (fonts) are replaced at build time by the plugin's
+ * inject-fonts.sh — see scripts/build-slides.sh. Do not paste base64 here.
+ *
+ * Slide classes (use via `<!-- _class: ... -->`):
+ *   (none)   light content slide  — Light Blue 200, black headings
+ *   title    opening and Q&A slides — Dark Blue 950, Bright Blue title, cover size
+ *   divider  section divider — same look, smaller title, with the chrome bar
+ *   dark     Black background for a dense dark content slide (rarely needed)
+ *   compact  smaller body text for dense slides
+ *   qr       cards holding one image each (e.g. QR codes); the images are centred in the cards
+ *
+ * Helpers: .columns, .columns-3, .card, .mega, .label, .muted, .small
+ * Image keyword: ![pixelated](...) scales a small bitmap (e.g. a QR code) without blurring it
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+@font-face {
+  font-family: 'KMR Apparat';
+  font-weight: 400;
+  font-style: normal;
+  src: url('data:font/woff;base64,%%FONT_REGULAR%%') format('woff');
+}
+@font-face {
+  font-family: 'KMR Apparat';
+  font-weight: 450;
+  font-style: normal;
+  src: url('data:font/woff;base64,%%FONT_BOOK%%') format('woff');
+}
+@font-face {
+  font-family: 'KMR Apparat';
+  font-weight: 700;
+  font-style: normal;
+  src: url('data:font/woff;base64,%%FONT_BOLD%%') format('woff');
+}
+
+:root {
+  --ib-font-head: 'KMR Apparat', sans-serif;
+  --ib-font-body: 'Inter', system-ui, sans-serif;
+  --ib-font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ib-orange: #FC6423;
+  --ib-orange-500: #FCA772;
+  --ib-orange-100: #FFE4CC;
+
+  --ib-black: #1B1A19;
+  --ib-grey-700: #494847;
+  --ib-grey-600: #6D6C6C;
+  --ib-grey-500: #969695;
+
+  --ib-light-200: #EEF2FC;
+  --ib-light-100: #F6F9FE;
+  --ib-light-300: #D0DCF2;
+
+  --ib-dark-blue-950: #0C1B2C;
+  --ib-bright-blue-600: #9EB2FF;
+  --ib-bright-blue-500: #C8D4FF;
+  --ib-bright-blue-400: #E3E7FF;
+  --ib-bright-green-300: #CBEA99;
+  --ib-negative: #D94F3B; /* functional red: negative values only */
+}
+
+/* ---------- Base (light slide) ---------- */
+
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 88px 80px 56px;
+  box-sizing: border-box;
+  isolation: isolate; /* shapes (z-index:-1) sit above the slide bg, below content */
+  overflow: hidden;
+  background: var(--ib-light-200);
+  color: var(--ib-grey-700);
+  font-family: var(--ib-font-body);
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  --shape-a: var(--ib-bright-blue-500);
+  --shape-b: var(--ib-orange);
+  --shape-c: var(--ib-black);
+}
+
+section.compact { font-size: 20px; }
+section.qr .card { display: flex; flex-direction: column; }
+section.qr .card p:has(> img:only-child) { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0; }
+
+/* ---------- Headings: KMR Apparat only ---------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--ib-font-head);
+  color: var(--ib-black);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.15;
+  padding-left: 20px;
+  border-left: 4px solid var(--ib-orange); /* content-slide header accent (brand: presentation structure) */
+}
+/* Extra room between the slide title and the content; title and divider slides are excluded */
+section:not(.title):not(.divider) h1 { margin-bottom: 56px; }
+h2 { font-weight: 700; font-size: 32px; line-height: 1.2; }
+h3 { font-weight: 400; font-size: 24px; line-height: 1.3; }
+
+/* ---------- Text ---------- */
+
+p { margin: 0 0 0.7em; }
+strong { font-weight: 700; color: inherit; } /* brand: never use colour to highlight text */
+em { font-style: italic; }
+a { color: #3980EA; text-decoration: none; }
+
+ul, ol { margin: 0 0 0.7em; padding-left: 1.2em; }
+li { margin: 0.25em 0; }
+li::marker { color: var(--ib-orange); }
+
+.muted, .small { color: var(--ib-grey-600); }
+.small { font-size: 0.7em; line-height: 1.4; }
+.label {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ib-grey-500);
+}
+.mega {
+  font-family: var(--ib-font-head);
+  font-weight: 700;
+  font-size: 128px;
+  line-height: 1;
+  color: var(--ib-black);
+}
+
+/* ---------- Images ---------- */
+
+img { border-radius: 16px; } /* brand: rounded corners on all image containers */
+p:has(> img:only-child) { text-align: center; } /* a paragraph holding just an image is centred */
+img.pixelated { image-rendering: pixelated; } /* use ![pixelated height:...] on small bitmaps such as QR codes */
+
+/* ---------- Code ---------- */
+
+code {
+  font-family: var(--ib-font-code);
+  font-size: 0.8em;
+  background: rgba(27, 26, 25, 0.08);
+  color: var(--ib-black);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+pre {
+  background: var(--ib-black);
+  overflow: hidden; /* clips full-width diff line highlights to the rounded block */
+  border-radius: 16px;
+  padding: 24px;
+  margin: 0 0 0.7em;
+  font-size: 0.7em;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+pre code {
+  background: none;
+  color: var(--ib-light-200);
+  padding: 0;
+  font-size: 1em;
+  border-radius: 0;
+}
+.hljs-keyword, .hljs-attr, .hljs-name, .hljs-selector-tag, .hljs-section { color: var(--ib-bright-blue-600); }
+.hljs-string, .hljs-title, .hljs-meta .hljs-string { color: var(--ib-bright-green-300); }
+.hljs-number, .hljs-literal, .hljs-built_in, .hljs-bullet { color: var(--ib-orange-500); }
+.hljs-comment, .hljs-quote { color: var(--ib-grey-500); }
+/* git diff: brand semantic colours (bright green positive, functional red negative) as text, plus a faint
+   full-width line highlight. The highlight stretches across the pre's 24px padding. */
+.hljs-addition, .hljs-deletion {
+  display: inline-block;
+  width: calc(100% + 48px);
+  margin: 0 -24px;
+  padding: 0 24px;
+}
+.hljs-addition { color: var(--ib-bright-green-300); background: rgba(203, 234, 153, 0.14); }
+.hljs-deletion { color: var(--ib-negative); background: rgba(217, 79, 59, 0.16); }
+
+/* ---------- Tables (brand: no outer border, orange header rule) ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  font-size: 0.8em;
+  margin: 0 0 0.7em;
+}
+th {
+  font-family: var(--ib-font-body);
+  font-weight: 600;
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ib-grey-500);
+  text-align: left;
+  padding: 10px 16px;
+  background: var(--ib-light-200);
+  border: none;
+  border-bottom: 2px solid var(--ib-orange);
+}
+td {
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--ib-grey-700);
+  background: transparent;
+}
+tr:nth-child(even) td { background: var(--ib-light-100); }
+tr:last-child td { border-bottom: none; }
+
+/* ---------- Quote as callout ---------- */
+
+blockquote {
+  margin: 0 0 0.7em;
+  padding: 16px 24px;
+  background: var(--ib-light-100);
+  border-radius: 16px;
+  color: var(--ib-grey-700);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- Layout helpers ---------- */
+
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
+.columns-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
+
+/* Cards: no border/outline/shadow — only bg contrast + 2px orange top stripe */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--ib-orange);
+}
+.card > :last-child { margin-bottom: 0; }
+.card h2, .card h3 { margin-top: 0; font-size: 28px; }
+
+/* ---------- Chrome bar, pagination ---------- */
+
+section::before {
+  content: 'Evaluacijsko testiranje · Promptovi · MCP-ovi · Skillovi';
+  position: absolute;
+  top: 28px; left: 80px; right: 80px;
+  font-family: var(--ib-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(27, 26, 25, 0.35);
+}
+section::after {
+  position: absolute;
+  padding: 0; /* Marpit sets padding: inherit, which would add the slide padding to our offsets */
+  left: 80px; right: auto; bottom: 36px;
+  font-family: var(--ib-font-body);
+  font-size: 14px;
+  color: var(--ib-grey-500);
+  letter-spacing: 0;
+}
+
+/* ---------- Header (decorative shapes) & footer (logo) ---------- */
+
+section > header {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: auto; height: auto;
+  padding: 0; margin: 0;
+  z-index: -1;
+  pointer-events: none;
+  font-size: 0;
+  line-height: 0;
+}
+header .shape { position: absolute; opacity: 0.06; }
+header .shape svg { display: block; width: 100%; height: 100%; }
+/* Outer corners only, 28-48px, no rotation, no overlap. Bottom-right is left free for the logo.
+   Deck front matter uses s1-s3; s4 is available for slides that have free corners. */
+header .s1 { top: 20px;    left: 16px;   width: 28px; height: 28px; color: var(--shape-a); }
+header .s2 { top: 16px;    right: 20px;  width: 40px; height: 40px; color: var(--shape-b); }
+header .s3 { bottom: 20px; left: 12px;   width: 40px; height: 40px; color: var(--shape-c); }
+header .s4 { top: 84px;    right: 12px;  width: 32px; height: 32px; color: var(--shape-a); }
+
+/* The footer carries the slide's own background (inherit), so the padded, rounded plate is
+   invisible on empty slide area and only shows where content (e.g. a code block) reaches the corner.
+   Padding is offset against right/bottom so the logo itself stays at 32px from the edges. */
+section > footer {
+  position: absolute;
+  top: auto; left: auto;
+  right: 14px; bottom: 22px;
+  width: auto; height: auto;
+  box-sizing: content-box;
+  padding: 10px 18px; margin: 0;
+  border-radius: 16px;
+  background: inherit;
+  font-size: 0;
+  line-height: 0;
+}
+footer .logo-dark { display: none; }
+footer svg { height: 28px; width: auto; display: block; }
+
+/* ---------- Dark slides (Black) ---------- */
+
+section.dark {
+  background: var(--ib-black);
+  color: rgba(238, 242, 252, 0.8);
+  --shape-a: var(--ib-light-200);
+  --shape-b: var(--ib-bright-blue-500);
+  --shape-c: var(--ib-orange);
+}
+section.dark h1, section.dark h2, section.dark h3, section.dark .mega { color: var(--ib-light-200); }
+section.dark::before { color: rgba(238, 242, 252, 0.3); }
+section.dark .muted, section.dark .small { color: var(--ib-grey-500); }
+section.dark a { color: var(--ib-bright-blue-600); }
+section.dark code { background: rgba(255, 255, 255, 0.08); color: var(--ib-light-200); }
+section.dark pre { background: rgba(255, 255, 255, 0.06); }
+section.dark .card { background: rgba(255, 255, 255, 0.04); }
+section.dark th { background: rgba(255, 255, 255, 0.08); color: var(--ib-grey-500); }
+section.dark td { color: rgba(238, 242, 252, 0.8); border-bottom-color: rgba(255, 255, 255, 0.05); }
+section.dark tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+section.dark blockquote { background: rgba(255, 255, 255, 0.04); color: rgba(238, 242, 252, 0.8); }
+section.dark footer .logo-light, section.divider footer .logo-light, section.title footer .logo-light { display: none; }
+section.dark footer .logo-dark,  section.divider footer .logo-dark,  section.title footer .logo-dark  { display: block; }
+
+/* ---------- Section divider, title and closing (Dark Blue 950, title Bright Blue 600) ----------
+   `title` is the divider look at cover size, with no chrome bar. Use it for opening and Q&A slides. */
+
+section.divider, section.title {
+  background: var(--ib-dark-blue-950);
+  color: rgba(238, 242, 252, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  --shape-a: var(--ib-bright-blue-600);
+  --shape-b: var(--ib-bright-blue-500);
+  --shape-c: var(--ib-orange);
+}
+section.divider::before { color: rgba(238, 242, 252, 0.3); }
+section.divider h1, section.title h1 {
+  color: var(--ib-bright-blue-600);
+  font-size: 64px;
+  padding-left: 0;
+  border-left: none;
+}
+section.divider h1::after, section.title h1::after { /* the one orange accent bar */
+  content: '';
+  display: block;
+  width: 48px; height: 4px;
+  margin-top: 24px;
+  background: var(--ib-orange);
+  border-radius: 2px;
+}
+section.divider h3, section.title h3 { color: rgba(238, 242, 252, 0.8); }
+section.divider a, section.title a { color: var(--ib-bright-blue-600); }
+
+section.title::before { display: none; }
+section.title h1 { font-size: 76px; line-height: 1.05; }
+section.title h3 { font-size: 28px; margin: 0; }
+section.title p { margin: 0; }

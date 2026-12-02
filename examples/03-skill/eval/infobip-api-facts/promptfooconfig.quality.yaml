@@ -1,0 +1,24 @@
+prompts:
+  - "{{request}}"
+
+x-agent-config:
+  model: claude-sonnet-5-5
+  copy_working_dir: true
+  setting_sources: ["project"]
+  append_allowed_tools: ["Read", "Grep", "Glob", "Bash"]
+  permission_mode: acceptEdits
+  skills: all
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: with-skill
+    config: { $ref: "#/x-agent-config", working_dir: "./fixtures/with-skill" }
+  - id: anthropic:claude-agent-sdk
+    label: without-skill
+    config: { $ref: "#/x-agent-config", working_dir: "./fixtures/without-skill" }
+
+defaultTest:
+  options:
+    provider: anthropic:messages:claude-haiku-5-5
+
+tests: tests/quality.yaml

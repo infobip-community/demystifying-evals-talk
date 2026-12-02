@@ -1,0 +1,18 @@
+{
+  "name": "skills-eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo 3: eval of agent skill",
+  "scripts": {
+    "uninstall": "for d in .claude .agents; do rm -rf eval/infobip-api-facts/fixtures/with-skill/$d; done",
+    "install": "npm run uninstall && for d in .claude .agents; do mkdir -p eval/infobip-api-facts/fixtures/with-skill/$d/skills && cp -R skill/infobip-api-facts eval/infobip-api-facts/fixtures/with-skill/$d/skills/; done",
+    "eval:trigger": "npm run install && promptfoo eval -c eval/infobip-api-facts/promptfooconfig.trigger.yaml --no-cache --repeat 3 --max-concurrency 32",
+    "eval:quality": "npm run install && promptfoo eval -c eval/infobip-api-facts/promptfooconfig.quality.yaml --no-cache --max-concurrency 8",
+    "view": "promptfoo view -y"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.332",
+    "promptfoo": "0.126.0"
+  }
+}

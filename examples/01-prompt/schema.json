@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "offensiveFlagged": { "type": "boolean" },
+    "confidenceScore": { "type": "number" }
+  },
+  "required": ["offensiveFlagged", "confidenceScore"],
+  "additionalProperties": false
+}

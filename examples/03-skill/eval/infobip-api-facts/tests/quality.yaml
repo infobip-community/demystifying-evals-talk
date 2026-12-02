@@ -1,0 +1,29 @@
+# Test case with the skill loaded, expect the agent to know the regional base URL format:
+
+- description: "quality:with-skill:us-base-url"
+  providers:
+    - with-skill
+  vars:
+    request: "What is the base URL format for an Infobip account in the US region, and which Authorization header do I use with an API key?"
+  assert:
+    - type: "llm-rubric"
+      value: "States that an account in the US region has a region ID in its base URL (xxxxx.api-us.infobip.com) and that an API key goes in the Authorization header with the App prefix."
+    - type: "contains"
+      value: "api-us.infobip.com"
+    - type: "skill-used"
+      value: "infobip-api-facts"
+      weight: 0
+
+# Same test case without the skill loaded, expect the agent not to know it:
+
+- description: "quality:without-skill:us-base-url"
+  providers:
+    - without-skill
+  vars:
+    request: "What is the base URL format for an Infobip account in the US region, and which Authorization header do I use with an API key?"
+  assert:
+    - type: "not-contains"
+      value: "api-us.infobip.com"
+    - type: "not-skill-used"
+      value: "infobip-api-facts"
+      weight: 0

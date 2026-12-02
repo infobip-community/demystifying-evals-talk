@@ -1,0 +1,20 @@
+prompts:
+  - '{{request}}'
+
+x-agent-config:
+  working_dir: ./fixtures/with-skill
+  copy_working_dir: true
+  setting_sources: ['project']
+  append_allowed_tools: ['Read', 'Grep', 'Glob']
+  permission_mode: acceptEdits
+  skills: all
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: claude-haiku
+    config: { $ref: "#/x-agent-config", model: "haiku" }
+  - id: anthropic:claude-agent-sdk
+    label: claude-sonnet
+    config: { $ref: "#/x-agent-config", model: "claude-sonnet-5-5" }
+
+tests: file://tests/trigger.yaml

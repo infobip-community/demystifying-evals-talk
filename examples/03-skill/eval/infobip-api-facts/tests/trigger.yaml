@@ -1,0 +1,41 @@
+# Positive test cases, expect agent to load the skill:
+
+- description: "trigger:pos:00"
+  vars:
+    request: "Which Authorization header prefix do I use when calling the Infobip API with an API key?"
+  assert:
+    - type: "skill-used"
+      value: "infobip-api-facts"
+- description: "trigger:pos:01"
+  vars:
+    request: "What does the base URL look like for an Infobip account in the US region?"
+  assert:
+    - type: "skill-used"
+      value: "infobip-api-facts"
+- description: "trigger:pos:02"
+  vars:
+    request: "Which authentication methods does the Infobip API support?"
+  assert:
+    - type: "skill-used"
+      value: "infobip-api-facts"
+- description: "trigger:pos:03"
+  vars:
+    request: "What is the Infobip API path for sending an SMS?"
+  assert:
+    - type: "skill-used"
+      value: "infobip-api-facts"
+
+# Negative test cases, expect agent not to load the skill:
+
+- description: "trigger:neg:00"
+  vars:
+    request: "What's the base URL for Slack API?"
+  assert:
+    - type: "not-skill-used"
+      value: "infobip-api-facts"
+- description: "trigger:neg:01"
+  vars:
+    request: "Which Authorization header prefix does the GitHub API expect for a personal access token?"
+  assert:
+    - type: "not-skill-used"
+      value: "infobip-api-facts"
